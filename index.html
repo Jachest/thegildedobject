@@ -377,11 +377,11 @@ footer{border-top:1px solid var(--line);padding-block:44px 56px;margin-top:0}
         <div class="shot-copy">
           <p class="label">Leather goods</p>
           <h2>Small pieces in exotic leather and brass.</h2>
-          <p class="lede">The first is a dog tag in genuine caiman, in cognac or black.</p>
-          <div class="row"><a class="btn ghost" href="#leather">See the dog tag</a></div>
+          <p class="lede">The first is The Insignia, a dog tag in genuine caiman, in cognac or black.</p>
+          <div class="row"><a class="btn ghost" href="#leather">See The Insignia</a></div>
         </div>
       </figure>
-      <p class="shot-cap"><span>The dog tag, in cognac caiman.</span><span>Rendering of the finished piece</span></p>
+      <p class="shot-cap"><span>The Insignia, in cognac caiman.</span><span>Rendering of the finished piece</span></p>
     </div>
   </section>
 
@@ -417,18 +417,18 @@ footer{border-top:1px solid var(--line);padding-block:44px 56px;margin-top:0}
     <div class="page-head">
       <p class="label">Leather goods</p>
       <h1>Exotic leather and brass, made to be worn.</h1>
-      <p class="lede">A new line from the studio, made by hand in St. Petersburg, Florida. The first piece is a dog tag.</p>
+      <p class="lede">A new line from the studio, made by hand in St. Petersburg, Florida. The first piece is The Insignia.</p>
     </div>
     <div class="lg">
       <div>
         <figure class="render">
           <img id="lgImg" src="assets/leather-dogtag.jpg" alt="A dog tag faced in cognac caiman leather, with a brass rivet in each corner, a brass edge showing between the leather layers and a brass ring at the top" width="1000" height="1250">
         </figure>
-        <p class="shot-cap"><span id="lgCap">The dog tag, in cognac caiman.</span><span>Rendering of the finished piece</span></p>
+        <p class="shot-cap"><span id="lgCap">The Insignia, in cognac caiman.</span><span>Rendering of the finished piece</span></p>
       </div>
       <div class="lg-info">
         <div class="stack g12">
-          <h2>The Dog Tag</h2>
+          <h2>The Insignia</h2>
           <p class="price">Price on request</p>
         </div>
         <div class="stack g8"><p class="label" id="lgSkinLab">Colour</p><div class="skins" role="group" aria-labelledby="lgSkinLab"><button type="button" data-skin="cognac" aria-pressed="true">Cognac</button><button type="button" data-skin="black" aria-pressed="false">Black</button></div></div>
@@ -454,7 +454,7 @@ footer{border-top:1px solid var(--line);padding-block:44px 56px;margin-top:0}
       </div>
       <div class="film">
         <figure class="render">
-          <video id="lgVid" controls muted loop playsinline preload="metadata" src="assets/leather-dogtag-layers.mp4" poster="assets/leather-dogtag-layers.jpg" width="1280" height="720" aria-label="The dog tag comes apart into a caiman face, a brass core, a leather back and four rivets, then closes again"></video>
+          <video id="lgVid" controls muted loop playsinline preload="metadata" src="assets/leather-dogtag-layers.mp4" poster="assets/leather-dogtag-layers.jpg" width="1280" height="720" aria-label="The Insignia dog tag comes apart into a caiman face, a brass core, a leather back and four rivets, then closes again"></video>
         </figure>
         <p class="shot-cap"><span id="lgVidCap">The layers, apart and back together. Shown in cognac.</span><span>Rendering</span></p>
       </div>
@@ -1065,7 +1065,7 @@ var SKINS={
 function setSkin(k){
   var c=SKINS[k]; if(!c) return;
   $('lgImg').src=c.img; $('lgImg').alt=c.alt;
-  $('lgCap').textContent='The dog tag, in '+c.name+' caiman.';
+  $('lgCap').textContent='The Insignia, in '+c.name+' caiman.';
   $('lgFace').textContent=c.face;
   var v=$('lgVid'); v.pause(); v.poster=c.vid+'.jpg'; v.src=c.vid+'.mp4'; v.load();
   $('lgVidCap').textContent='The layers, apart and back together. Shown in '+c.name+'.';
