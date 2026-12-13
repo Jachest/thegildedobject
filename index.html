@@ -443,7 +443,7 @@ footer{border-top:1px solid var(--line);padding-block:44px 56px;margin-top:0}
           <li><span>Hardware</span><span>Four brass rivets and a brass ring for a chain or cord</span></li>
         </ul>
         <p class="small muted">No two skins are alike, so the scale pattern on your tag will be its own.</p>
-        <div class="row"><a class="btn" href="#contact">Ask about this piece</a></div>
+        <div class="stack g12"><div class="row"><a class="btn" id="lgBuy" href="https://buy.stripe.com/test_14AaEZ6NJab3bl618014400">Buy The Insignia</a></div><p class="small muted">You pay by card on a secure Stripe page. Made to order.</p></div>
       </div>
     </div>
   </div>
@@ -489,7 +489,7 @@ footer{border-top:1px solid var(--line);padding-block:44px 56px;margin-top:0}
             <li><span>Personalized</span><span id="trPers">Your initials or a short line on the underside, included</span></li>
             <li><span>Your logo</span><span>$35 extra. We send a proof for your approval before it is made.</span></li>
           </ul>
-          <div class="row"><a class="btn" href="#contact">Ask about this piece</a></div>
+          <div class="stack g12"><div class="row"><a class="btn" id="trBuy" href="https://buy.stripe.com/test_3cI8wR2xt0AtgFqeYQ14402">Buy The Vesper</a></div><p class="small muted">You pay by card on a secure Stripe page, where you can enter your initials or add your logo. Made to order.</p></div>
         </div>
       </div>
     </div>
@@ -1092,6 +1092,11 @@ function copy(text,msgEl,done){
   try{navigator.clipboard.writeText(text).then(ok,function(){msgEl.textContent='Select and copy the text manually.';});}
   catch(e){msgEl.textContent='Select and copy the text manually.';}
 }
+/* Stripe payment links. These are sandbox (test) links: replace with live links before publishing. */
+var PAY='https://buy.stripe.com/', LINKS={
+  insignia:{cognac:'test_14AaEZ6NJab3bl618014400',black:'test_cNicN78VR3MF4WI5og14401'},
+  vesper:{black:{gold:'test_3cI8wR2xt0AtgFqeYQ14402',silver:'test_eVqdRbc83dnffBm8As14403'},cognac:{gold:'test_dRm5kFc833MF74QaIA14404',silver:'test_9B600l3Bx3MFexi5og14405'},vegtan:{gold:'test_8x2cN77RNgzrah2aIA14406',silver:'test_3cI14p0plerj88U3g814407'}}
+};
 var SKINS={
   cognac:{img:'assets/leather-dogtag.jpg',vid:'assets/leather-dogtag-layers',name:'cognac',face:'Genuine caiman, in cognac',alt:'A dog tag faced in cognac caiman leather, with a brass rivet in each corner, a brass edge showing between the leather layers and a brass ring at the top'},
   black:{img:'assets/leather-dogtag-black.jpg',vid:'assets/leather-dogtag-black-layers',name:'black',face:'Genuine caiman, in glossy black',alt:'A dog tag faced in glossy black caiman leather, with a brass rivet in each corner, a brass edge showing between the leather layers and a brass ring at the top'}
@@ -1100,7 +1105,7 @@ function setSkin(k){
   var c=SKINS[k]; if(!c) return;
   $('lgImg').src=c.img; $('lgImg').alt=c.alt;
   $('lgCap').textContent='The Insignia, in '+c.name+' caiman.';
-  $('lgFace').textContent=c.face;
+  $('lgFace').textContent=c.face; $('lgBuy').href=PAY+LINKS.insignia[k];
   var v=$('lgVid'); v.pause(); v.poster=c.vid+'.jpg'; v.src=c.vid+'.mp4'; v.load();
   $('lgVidCap').textContent='The layers, apart and back together. Shown in '+c.name+'.';
   var bs=document.querySelectorAll('[data-skin]');
@@ -1117,6 +1122,7 @@ function setTray(){
   $('trImg').src='assets/leather-tray-'+tray.skin+'-'+shown+'.jpg';
   $('trImg').alt=c.alt+', raised on four brushed '+shown+' standoffs at the corners';
   $('trCap').textContent=shown===tray.post?'The Vesper, in '+c.name+' with brushed '+shown+' standoffs.'+(c.note||''):'The Vesper, in '+c.name+'. Shown with brushed gold standoffs.'+(c.note||'');
+  $('trBuy').href=PAY+LINKS.vesper[tray.skin][tray.post];
   $('trPrice').textContent=money(c.price); $('trTop').textContent=c.top; $('trPers').textContent=c.pers;
   var bs=document.querySelectorAll('[data-tray],[data-post]');
   for(var i=0;i<bs.length;i++){var b=bs[i];b.setAttribute('aria-pressed',(b.getAttribute('data-tray')===tray.skin||b.getAttribute('data-post')===tray.post)?'true':'false');}
