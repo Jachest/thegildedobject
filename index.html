@@ -244,7 +244,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--gold)}
 .copyline{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
 .copyline .addr{font-family:var(--display);font-size:clamp(1.4rem,3vw,2rem);user-select:all;overflow-wrap:anywhere}
 
-/* leather goods */
+/* leather jewelry */
 .render{border:1px solid var(--line-soft);background:#17120E;overflow:hidden}
 .render img,.render video{display:block;width:100%;height:auto}
 .lg{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4.5vw,72px);align-items:start;padding-bottom:clamp(60px,8vw,110px)}
@@ -280,7 +280,7 @@ footer{border-top:1px solid var(--line);padding-block:44px 56px;margin-top:0}
     <nav class="nav" id="nav" aria-label="Main">
       <a href="#occasions">Occasions</a>
       <a href="#collection" data-nav="collection">Collection</a>
-      <a href="#leather" data-nav="leather">Leather goods</a>
+      <a href="#jewelry" data-nav="jewelry">Leather jewelry</a>
       <a href="#recognition" data-nav="recognition">Why recognize</a>
       <a href="#studio" data-nav="studio">Studio</a>
       <a href="#bespoke" data-nav="bespoke">Bespoke</a>
@@ -375,10 +375,10 @@ footer{border-top:1px solid var(--line);padding-block:44px 56px;margin-top:0}
       <figure class="shot">
         <img src="assets/leather-dogtag-wide.jpg" alt="A small dog tag faced in cognac caiman leather with four brass rivets and a brass ring, standing on a dark stone surface" width="1600" height="900" loading="lazy">
         <div class="shot-copy">
-          <p class="label">Leather goods</p>
-          <h2>Small pieces in exotic leather and brass.</h2>
+          <p class="label">Fine leather jewelry</p>
+          <h2>Jewelry in exotic leather and brass.</h2>
           <p class="lede">The first is The Insignia, a dog tag in genuine caiman, in cognac or black.</p>
-          <div class="row"><a class="btn ghost" href="#leather">See The Insignia</a></div>
+          <div class="row"><a class="btn ghost" href="#jewelry">See The Insignia</a></div>
         </div>
       </figure>
       <p class="shot-cap"><span>The Insignia, in cognac caiman.</span><span>Rendering of the finished piece</span></p>
@@ -411,11 +411,11 @@ footer{border-top:1px solid var(--line);padding-block:44px 56px;margin-top:0}
   </div>
 </div>
 
-<!-- LEATHER GOODS -->
-<div class="view" data-view="leather" hidden>
+<!-- FINE LEATHER JEWELRY -->
+<div class="view" data-view="jewelry" hidden>
   <div class="wrap">
     <div class="page-head">
-      <p class="label">Leather goods</p>
+      <p class="label">Fine leather jewelry</p>
       <h1>Exotic leather and brass, made to be worn.</h1>
       <p class="lede">A new line from the studio, made by hand in St. Petersburg, Florida. The first piece is The Insignia.</p>
     </div>
@@ -720,7 +720,7 @@ footer{border-top:1px solid var(--line);padding-block:44px 56px;margin-top:0}
 <footer>
   <div class="wrap foot">
     <div class="stack g16"><svg class="go big" role="img" aria-label="The Gilded Object monogram"><use href="#go-mark"/></svg><span class="mark">THE GILDED OBJECT</span><p class="muted small" style="max-width:26em">Awards in acrylic and leather, designed and made in St. Petersburg, Florida.</p></div>
-    <ul class="small"><li><a href="#occasions">Occasions</a></li><li><a href="#collection">Collection</a></li><li><a href="#leather">Leather goods</a></li><li><a href="#recognition">Why recognize</a></li><li><a href="#studio">Studio</a></li></ul>
+    <ul class="small"><li><a href="#occasions">Occasions</a></li><li><a href="#collection">Collection</a></li><li><a href="#jewelry">Leather jewelry</a></li><li><a href="#recognition">Why recognize</a></li><li><a href="#studio">Studio</a></li></ul>
     <ul class="small"><li><a href="#bespoke">Bespoke</a></li><li><a href="#contact">Contact</a></li><li class="muted">&copy; 2026 The Gilded Object</li></ul>
   </div>
 </footer>
@@ -1025,7 +1025,7 @@ function handleFile(f){
 }
 
 /* ---------- routing ---------- */
-var VIEWS=['home','collection','leather','recognition','studio','bespoke','contact'];
+var VIEWS=['home','collection','jewelry','recognition','studio','bespoke','contact'];
 var forced=null;
 function routeTo(name){forced=name;route();forced=null;}
 function route(){
