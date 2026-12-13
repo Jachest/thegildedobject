@@ -252,6 +252,10 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--gold)}
 .lg-info h2{font-size:clamp(2rem,3.4vw,2.7rem)}
 @media (max-width:860px){.lg{grid-template-columns:1fr}.lg figure{max-width:520px}}
 .film{max-width:980px}
+.skins{display:flex;flex-wrap:wrap;gap:8px}
+.skins button{font:inherit;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);background:none;border:1px solid var(--line-soft);padding:11px 16px;cursor:pointer}
+.skins button:hover{border-color:var(--gold)}
+.skins button[aria-pressed="true"]{color:var(--ground);background:var(--gold);border-color:var(--gold);font-weight:500}
 
 /* footer */
 footer{border-top:1px solid var(--line);padding-block:44px 56px;margin-top:0}
@@ -373,7 +377,7 @@ footer{border-top:1px solid var(--line);padding-block:44px 56px;margin-top:0}
         <div class="shot-copy">
           <p class="label">Leather goods</p>
           <h2>Small pieces in exotic leather and brass.</h2>
-          <p class="lede">The first is a dog tag in genuine caiman, made to be worn.</p>
+          <p class="lede">The first is a dog tag in genuine caiman, in cognac or black.</p>
           <div class="row"><a class="btn ghost" href="#leather">See the dog tag</a></div>
         </div>
       </figure>
@@ -418,19 +422,20 @@ footer{border-top:1px solid var(--line);padding-block:44px 56px;margin-top:0}
     <div class="lg">
       <div>
         <figure class="render">
-          <img src="assets/leather-dogtag.jpg" alt="A dog tag faced in cognac caiman leather, with a brass rivet in each corner, a brass edge showing between the leather layers and a brass ring at the top" width="1000" height="1250">
+          <img id="lgImg" src="assets/leather-dogtag.jpg" alt="A dog tag faced in cognac caiman leather, with a brass rivet in each corner, a brass edge showing between the leather layers and a brass ring at the top" width="1000" height="1250">
         </figure>
-        <p class="shot-cap"><span>The dog tag, in cognac caiman.</span><span>Rendering of the finished piece</span></p>
+        <p class="shot-cap"><span id="lgCap">The dog tag, in cognac caiman.</span><span>Rendering of the finished piece</span></p>
       </div>
       <div class="lg-info">
         <div class="stack g12">
           <h2>The Dog Tag</h2>
           <p class="price">Price on request</p>
         </div>
+        <div class="stack g8"><p class="label" id="lgSkinLab">Colour</p><div class="skins" role="group" aria-labelledby="lgSkinLab"><button type="button" data-skin="cognac" aria-pressed="true">Cognac</button><button type="button" data-skin="black" aria-pressed="false">Black</button></div></div>
         <p class="muted">A dog tag in genuine caiman over a solid brass core, with a leather back. Four brass rivets hold the layers together, and the brass shows as a thin gold line around the edge.</p>
         <ul class="rule-list">
           <li><span>Size</span><span>1 1/8 by 2 inches</span></li>
-          <li><span>Face</span><span>Genuine caiman, in cognac</span></li>
+          <li><span>Face</span><span id="lgFace">Genuine caiman, in cognac</span></li>
           <li><span>Core</span><span>Solid brass</span></li>
           <li><span>Back</span><span>Leather</span></li>
           <li><span>Hardware</span><span>Four brass rivets and a brass ring for a chain or cord</span></li>
@@ -449,11 +454,9 @@ footer{border-top:1px solid var(--line);padding-block:44px 56px;margin-top:0}
       </div>
       <div class="film">
         <figure class="render">
-          <video controls muted loop playsinline preload="metadata" poster="assets/leather-dogtag-layers.jpg" width="1280" height="720" aria-label="The dog tag comes apart into a caiman face, a brass core, a leather back and four rivets, then closes again">
-            <source src="assets/leather-dogtag-layers.mp4" type="video/mp4">
-          </video>
+          <video id="lgVid" controls muted loop playsinline preload="metadata" src="assets/leather-dogtag-layers.mp4" poster="assets/leather-dogtag-layers.jpg" width="1280" height="720" aria-label="The dog tag comes apart into a caiman face, a brass core, a leather back and four rivets, then closes again"></video>
         </figure>
-        <p class="shot-cap"><span>The layers, apart and back together.</span><span>Rendering</span></p>
+        <p class="shot-cap"><span id="lgVidCap">The layers, apart and back together. Shown in cognac.</span><span>Rendering</span></p>
       </div>
     </div>
   </section>
@@ -1055,7 +1058,23 @@ function copy(text,msgEl,done){
   try{navigator.clipboard.writeText(text).then(ok,function(){msgEl.textContent='Select and copy the text manually.';});}
   catch(e){msgEl.textContent='Select and copy the text manually.';}
 }
+var SKINS={
+  cognac:{img:'assets/leather-dogtag.jpg',vid:'assets/leather-dogtag-layers',name:'cognac',face:'Genuine caiman, in cognac',alt:'A dog tag faced in cognac caiman leather, with a brass rivet in each corner, a brass edge showing between the leather layers and a brass ring at the top'},
+  black:{img:'assets/leather-dogtag-black.jpg',vid:'assets/leather-dogtag-black-layers',name:'black',face:'Genuine caiman, in glossy black',alt:'A dog tag faced in glossy black caiman leather, with a brass rivet in each corner, a brass edge showing between the leather layers and a brass ring at the top'}
+};
+function setSkin(k){
+  var c=SKINS[k]; if(!c) return;
+  $('lgImg').src=c.img; $('lgImg').alt=c.alt;
+  $('lgCap').textContent='The dog tag, in '+c.name+' caiman.';
+  $('lgFace').textContent=c.face;
+  var v=$('lgVid'); v.pause(); v.poster=c.vid+'.jpg'; v.src=c.vid+'.mp4'; v.load();
+  $('lgVidCap').textContent='The layers, apart and back together. Shown in '+c.name+'.';
+  var bs=document.querySelectorAll('[data-skin]');
+  for(var i=0;i<bs.length;i++) bs[i].setAttribute('aria-pressed',bs[i].getAttribute('data-skin')===k?'true':'false');
+}
 function init(){
+  var sb=document.querySelectorAll('[data-skin]');
+  for(var si=0;si<sb.length;si++) sb[si].addEventListener('click',function(){setSkin(this.getAttribute('data-skin'));});
   loadDraft();
   bindText('fBusiness','business'); bindText('fTitle','title'); bindText('fRecipient','recipient');
   $('fNames').value=state.names;
