@@ -249,6 +249,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--gold)}
 .render img,.render video{display:block;width:100%;height:auto}
 .lg{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4.5vw,72px);align-items:start;padding-bottom:clamp(60px,8vw,110px)}
 .lg-info{display:flex;flex-direction:column;gap:22px;min-width:0}
+.lg.flush{padding-bottom:0}
 .lg-info h2{font-size:clamp(2rem,3.4vw,2.7rem)}
 @media (max-width:860px){.lg{grid-template-columns:1fr}.lg figure{max-width:520px}}
 .film{max-width:980px}
@@ -280,7 +281,7 @@ footer{border-top:1px solid var(--line);padding-block:44px 56px;margin-top:0}
     <nav class="nav" id="nav" aria-label="Main">
       <a href="#occasions">Occasions</a>
       <a href="#collection" data-nav="collection">Collection</a>
-      <a href="#jewelry" data-nav="jewelry">Leather jewelry</a>
+      <a href="#jewelry" data-nav="jewelry">Fine leather</a>
       <a href="#recognition" data-nav="recognition">Why recognize</a>
       <a href="#studio" data-nav="studio">Studio</a>
       <a href="#bespoke" data-nav="bespoke">Bespoke</a>
@@ -375,10 +376,10 @@ footer{border-top:1px solid var(--line);padding-block:44px 56px;margin-top:0}
       <figure class="shot">
         <img src="assets/leather-dogtag-wide.jpg" alt="A small dog tag faced in cognac caiman leather with four brass rivets and a brass ring, standing on a dark stone surface" width="1600" height="900" loading="lazy">
         <div class="shot-copy">
-          <p class="label">Fine leather jewelry</p>
-          <h2>Jewelry in exotic leather and brass.</h2>
-          <p class="lede">The first is The Insignia, a dog tag in genuine caiman, in cognac or black.</p>
-          <div class="row"><a class="btn ghost" href="#jewelry">See The Insignia</a></div>
+          <p class="label">Fine leather</p>
+          <h2>Small pieces in exotic leather.</h2>
+          <p class="lede">The Insignia, a dog tag in genuine caiman, and a valet tray to match.</p>
+          <div class="row"><a class="btn ghost" href="#jewelry">See the pieces</a></div>
         </div>
       </figure>
       <p class="shot-cap"><span>The Insignia, in cognac caiman.</span><span>Rendering of the finished piece</span></p>
@@ -415,9 +416,9 @@ footer{border-top:1px solid var(--line);padding-block:44px 56px;margin-top:0}
 <div class="view" data-view="jewelry" hidden>
   <div class="wrap">
     <div class="page-head">
-      <p class="label">Fine leather jewelry</p>
-      <h1>Exotic leather and brass, made to be worn.</h1>
-      <p class="lede">A new line from the studio, made by hand in St. Petersburg, Florida. The first piece is The Insignia.</p>
+      <p class="label">Fine leather</p>
+      <h1>Exotic leather, made to be worn and used.</h1>
+      <p class="lede">A new line from the studio, made by hand in St. Petersburg, Florida. Two pieces so far: a dog tag and a valet tray.</p>
     </div>
     <div class="lg">
       <div>
@@ -432,7 +433,7 @@ footer{border-top:1px solid var(--line);padding-block:44px 56px;margin-top:0}
           <p class="price">$145</p>
           <p class="small muted">Gift box and shipping within the US included. Sold without a chain.</p>
         </div>
-        <div class="stack g8"><p class="label" id="lgSkinLab">Colour</p><div class="skins" role="group" aria-labelledby="lgSkinLab"><button type="button" data-skin="cognac" aria-pressed="true">Cognac</button><button type="button" data-skin="black" aria-pressed="false">Black</button></div></div>
+        <div class="stack g8"><p class="label" id="lgSkinLab">Color</p><div class="skins" role="group" aria-labelledby="lgSkinLab"><button type="button" data-skin="cognac" aria-pressed="true">Cognac</button><button type="button" data-skin="black" aria-pressed="false">Black</button></div></div>
         <p class="muted">A dog tag in genuine caiman over a solid brass core, with a leather back. Four brass rivets hold the layers together, and the brass shows as a thin gold line around the edge.</p>
         <ul class="rule-list">
           <li><span>Size</span><span>1 1/8 by 2 inches</span></li>
@@ -458,6 +459,37 @@ footer{border-top:1px solid var(--line);padding-block:44px 56px;margin-top:0}
           <video id="lgVid" controls muted loop playsinline preload="metadata" src="assets/leather-dogtag-layers.mp4" poster="assets/leather-dogtag-layers.jpg" width="1280" height="720" aria-label="The Insignia dog tag comes apart into a caiman face, a brass core, a leather back and four rivets, then closes again"></video>
         </figure>
         <p class="shot-cap"><span id="lgVidCap">The layers, apart and back together. Shown in cognac.</span><span>Rendering</span></p>
+      </div>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      <div class="lg flush">
+        <div>
+          <figure class="render">
+            <img id="trImg" src="assets/leather-tray-black-gold.jpg" alt="A flat valet tray faced in glossy black caiman, raised on four brushed gold standoffs at the corners" width="1200" height="900" loading="lazy">
+          </figure>
+          <p class="shot-cap"><span id="trCap">The valet tray, in black caiman with brushed gold standoffs.</span><span>Rendering of the finished piece</span></p>
+        </div>
+        <div class="lg-info">
+          <div class="stack g12">
+            <h2>The Valet Tray</h2>
+            <p class="price" id="trPrice">$260</p>
+            <p class="small muted">Gift box and shipping within the US included.</p>
+          </div>
+          <div class="stack g8"><p class="label" id="trSkinLab">Leather</p><div class="skins" role="group" aria-labelledby="trSkinLab"><button type="button" data-tray="black" aria-pressed="true">Black caiman</button><button type="button" data-tray="cognac" aria-pressed="false">Cognac caiman</button><button type="button" data-tray="vegtan" aria-pressed="false">Veg tan</button></div></div>
+          <div class="stack g8"><p class="label" id="trPostLab">Standoffs</p><div class="skins" role="group" aria-labelledby="trPostLab"><button type="button" data-post="gold" aria-pressed="true">Brushed gold</button><button type="button" data-post="silver" aria-pressed="false">Brushed silver</button></div></div>
+          <p class="muted">A tray for a watch, keys and rings at the end of the day. Leather on top, a steel core for weight, and leather underneath, raised on four standoffs.</p>
+          <ul class="rule-list">
+            <li><span>Size</span><span>8 by 6 inches</span></li>
+            <li><span>Top</span><span id="trTop">Genuine caiman, in glossy black</span></li>
+            <li><span>Core</span><span>Steel</span></li>
+            <li><span>Underside</span><span>Vegetable-tanned leather</span></li>
+            <li><span>Standoffs</span><span>Four, in brushed gold or brushed silver, with rubberized feet</span></li>
+            <li><span>Personalized</span><span id="trPers">Your initials or a short line on the underside, included</span></li>
+          </ul>
+          <div class="row"><a class="btn" href="#contact">Ask about this piece</a></div>
+        </div>
       </div>
     </div>
   </section>
@@ -721,7 +753,7 @@ footer{border-top:1px solid var(--line);padding-block:44px 56px;margin-top:0}
 <footer>
   <div class="wrap foot">
     <div class="stack g16"><svg class="go big" role="img" aria-label="The Gilded Object monogram"><use href="#go-mark"/></svg><span class="mark">THE GILDED OBJECT</span><p class="muted small" style="max-width:26em">Awards in acrylic and leather, designed and made in St. Petersburg, Florida.</p></div>
-    <ul class="small"><li><a href="#occasions">Occasions</a></li><li><a href="#collection">Collection</a></li><li><a href="#jewelry">Leather jewelry</a></li><li><a href="#recognition">Why recognize</a></li><li><a href="#studio">Studio</a></li></ul>
+    <ul class="small"><li><a href="#occasions">Occasions</a></li><li><a href="#collection">Collection</a></li><li><a href="#jewelry">Fine leather</a></li><li><a href="#recognition">Why recognize</a></li><li><a href="#studio">Studio</a></li></ul>
     <ul class="small"><li><a href="#bespoke">Bespoke</a></li><li><a href="#contact">Contact</a></li><li class="muted">&copy; 2026 The Gilded Object</li></ul>
   </div>
 </footer>
@@ -1073,7 +1105,24 @@ function setSkin(k){
   var bs=document.querySelectorAll('[data-skin]');
   for(var i=0;i<bs.length;i++) bs[i].setAttribute('aria-pressed',bs[i].getAttribute('data-skin')===k?'true':'false');
 }
+var TRAYS={
+  black:{name:'black caiman',price:260,top:'Genuine caiman, in glossy black',pers:'Your initials or a short line on the underside, included',alt:'A flat valet tray faced in glossy black caiman',silver:true},
+  cognac:{name:'cognac caiman',price:260,top:'Genuine caiman hornback, in cognac',pers:'Your initials or a short line on the underside, included',alt:'A flat valet tray faced in cognac caiman hornback with a ridge of raised scales'},
+  vegtan:{name:'vegetable-tanned leather',price:175,top:'Vegetable-tanned leather',pers:'Your initials or a short line on the top, included',alt:'A flat valet tray in smooth brown vegetable-tanned leather with example initials J.C. on the top',note:' The initials are an example.'}
+};
+var tray={skin:'black',post:'gold'};
+function setTray(){
+  var c=TRAYS[tray.skin], shown=(tray.post==='silver'&&c.silver)?'silver':'gold';
+  $('trImg').src='assets/leather-tray-'+tray.skin+'-'+shown+'.jpg';
+  $('trImg').alt=c.alt+', raised on four brushed '+shown+' standoffs at the corners';
+  $('trCap').textContent=shown===tray.post?'The valet tray, in '+c.name+' with brushed '+shown+' standoffs.'+(c.note||''):'The valet tray, in '+c.name+'. Shown with brushed gold standoffs.'+(c.note||'');
+  $('trPrice').textContent=money(c.price); $('trTop').textContent=c.top; $('trPers').textContent=c.pers;
+  var bs=document.querySelectorAll('[data-tray],[data-post]');
+  for(var i=0;i<bs.length;i++){var b=bs[i];b.setAttribute('aria-pressed',(b.getAttribute('data-tray')===tray.skin||b.getAttribute('data-post')===tray.post)?'true':'false');}
+}
 function init(){
+  var tb=document.querySelectorAll('[data-tray],[data-post]');
+  for(var ti=0;ti<tb.length;ti++) tb[ti].addEventListener('click',function(){if(this.hasAttribute('data-tray'))tray.skin=this.getAttribute('data-tray');else tray.post=this.getAttribute('data-post');setTray();});
   var sb=document.querySelectorAll('[data-skin]');
   for(var si=0;si<sb.length;si++) sb[si].addEventListener('click',function(){setSkin(this.getAttribute('data-skin'));});
   loadDraft();
