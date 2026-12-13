@@ -378,7 +378,7 @@ footer{border-top:1px solid var(--line);padding-block:44px 56px;margin-top:0}
         <div class="shot-copy">
           <p class="label">Fine leather</p>
           <h2>Small pieces in exotic leather.</h2>
-          <p class="lede">The Insignia, a dog tag in genuine caiman, and a valet tray to match.</p>
+          <p class="lede">The Insignia, a dog tag in genuine caiman, and The Vesper, a valet tray.</p>
           <div class="row"><a class="btn ghost" href="#jewelry">See the pieces</a></div>
         </div>
       </figure>
@@ -469,17 +469,17 @@ footer{border-top:1px solid var(--line);padding-block:44px 56px;margin-top:0}
           <figure class="render">
             <img id="trImg" src="assets/leather-tray-black-gold.jpg" alt="A flat valet tray faced in glossy black caiman, raised on four brushed gold standoffs at the corners" width="1200" height="900" loading="lazy">
           </figure>
-          <p class="shot-cap"><span id="trCap">The valet tray, in black caiman with brushed gold standoffs.</span><span>Rendering of the finished piece</span></p>
+          <p class="shot-cap"><span id="trCap">The Vesper, in black caiman with brushed gold standoffs.</span><span>Rendering of the finished piece</span></p>
         </div>
         <div class="lg-info">
           <div class="stack g12">
-            <h2>The Valet Tray</h2>
+            <h2>The Vesper</h2>
             <p class="price" id="trPrice">$260</p>
             <p class="small muted">Gift box and shipping within the US included.</p>
           </div>
           <div class="stack g8"><p class="label" id="trSkinLab">Leather</p><div class="skins" role="group" aria-labelledby="trSkinLab"><button type="button" data-tray="black" aria-pressed="true">Black caiman</button><button type="button" data-tray="cognac" aria-pressed="false">Cognac caiman</button><button type="button" data-tray="vegtan" aria-pressed="false">Veg tan</button></div></div>
           <div class="stack g8"><p class="label" id="trPostLab">Standoffs</p><div class="skins" role="group" aria-labelledby="trPostLab"><button type="button" data-post="gold" aria-pressed="true">Brushed gold</button><button type="button" data-post="silver" aria-pressed="false">Brushed silver</button></div></div>
-          <p class="muted">A tray for a watch, keys and rings at the end of the day. Leather on top, a steel core for weight, and leather underneath, raised on four standoffs.</p>
+          <p class="muted">A valet tray for a watch, keys and rings at the end of the day. Leather on top, a steel core for weight, and leather underneath, raised on four standoffs.</p>
           <ul class="rule-list">
             <li><span>Size</span><span>8 by 6 inches</span></li>
             <li><span>Top</span><span id="trTop">Genuine caiman, in glossy black</span></li>
@@ -487,6 +487,7 @@ footer{border-top:1px solid var(--line);padding-block:44px 56px;margin-top:0}
             <li><span>Underside</span><span>Vegetable-tanned leather</span></li>
             <li><span>Standoffs</span><span>Four, in brushed gold or brushed silver, with rubberized feet</span></li>
             <li><span>Personalized</span><span id="trPers">Your initials or a short line on the underside, included</span></li>
+            <li><span>Your logo</span><span>$35 extra. We send a proof for your approval before it is made.</span></li>
           </ul>
           <div class="row"><a class="btn" href="#contact">Ask about this piece</a></div>
         </div>
@@ -1115,7 +1116,7 @@ function setTray(){
   var c=TRAYS[tray.skin], shown=(tray.post==='silver'&&c.silver)?'silver':'gold';
   $('trImg').src='assets/leather-tray-'+tray.skin+'-'+shown+'.jpg';
   $('trImg').alt=c.alt+', raised on four brushed '+shown+' standoffs at the corners';
-  $('trCap').textContent=shown===tray.post?'The valet tray, in '+c.name+' with brushed '+shown+' standoffs.'+(c.note||''):'The valet tray, in '+c.name+'. Shown with brushed gold standoffs.'+(c.note||'');
+  $('trCap').textContent=shown===tray.post?'The Vesper, in '+c.name+' with brushed '+shown+' standoffs.'+(c.note||''):'The Vesper, in '+c.name+'. Shown with brushed gold standoffs.'+(c.note||'');
   $('trPrice').textContent=money(c.price); $('trTop').textContent=c.top; $('trPers').textContent=c.pers;
   var bs=document.querySelectorAll('[data-tray],[data-post]');
   for(var i=0;i<bs.length;i++){var b=bs[i];b.setAttribute('aria-pressed',(b.getAttribute('data-tray')===tray.skin||b.getAttribute('data-post')===tray.post)?'true':'false');}
